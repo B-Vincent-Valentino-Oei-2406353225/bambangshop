@@ -48,15 +48,15 @@ You can install Postman via this website: https://www.postman.com/downloads/
     (You might want to use `cargo check` if you only need to verify your work without running the app.)
 
 ## Mandatory Checklists (Publisher)
--   [ ] Clone https://gitlab.com/ichlaffterlalu/bambangshop to a new repository.
+-   [x] Clone https://gitlab.com/ichlaffterlalu/bambangshop to a new repository.
 -   **STAGE 1: Implement models and repositories**
-    -   [ ] Commit: `Create Subscriber model struct.`
-    -   [ ] Commit: `Create Notification model struct.`
-    -   [ ] Commit: `Create Subscriber database and Subscriber repository struct skeleton.`
-    -   [ ] Commit: `Implement add function in Subscriber repository.`
-    -   [ ] Commit: `Implement list_all function in Subscriber repository.`
-    -   [ ] Commit: `Implement delete function in Subscriber repository.`
-    -   [ ] Write answers of your learning module's "Reflection Publisher-1" questions in this README.
+    -   [x] Commit: `Create Subscriber model struct.`
+    -   [x] Commit: `Create Notification model struct.`
+    -   [x] Commit: `Create Subscriber database and Subscriber repository struct skeleton.`
+    -   [x] Commit: `Implement add function in Subscriber repository.`
+    -   [x] Commit: `Implement list_all function in Subscriber repository.`
+    -   [x] Commit: `Implement delete function in Subscriber repository.`
+    -   [x] Write answers of your learning module's "Reflection Publisher-1" questions in this README.
 -   **STAGE 2: Implement services and controllers**
     -   [ ] Commit: `Create Notification service struct skeleton.`
     -   [ ] Commit: `Implement subscribe function in Notification service.`
@@ -77,6 +77,12 @@ This is the place for you to write reflections:
 ### Mandatory (Publisher) Reflections
 
 #### Reflection Publisher-1
+1. Dalam kasus ini secara spesifik, karena kita hanya memiliki satu jenis subscriber (via HTTP Request), kita bisa menggunakan satu struct saja untuk menyimpan data subscriber, menggunakan trait terasa berlebihan. Namun, jika kita memiliki beberapa jenis subscriber berbeda, maka lebih baik bagi kita untuk menggunakan trait sehingga dapat memanfaatkan polymorphism.
+
+2. Untuk prototyping sederhana, mungkin Vec sudah cukup, namun secara realistis, kita memerlukan sebuah data structure seperti map untuk dapat mengakses, memutasi (add, remove, update) dalam O(log N) dibandingkan Vec yang O(N) untuk setiap operasi, karena kita mengakses dan mengubah data dengan id, bukan index di array, walaupun kita menggunakan index, sebenarnya remove tetap bekerja worst case O(N). Sehingga sebaiknya kita menggunakan map.
+
+3. Ya, kita masih perlu DashMap. Singleton design pattern hanya membatasi jumlah instance dari struct tertentu, namun tidak membatasi akses ke instance tersebut. Dengan menggunakan DashMap, kita dapat memastikan bahwa akses ke data tidak mengalami race condition, karena DashMap sudah dirancang untuk concurrent access. Tanpa DashMap, kita harus mengimplementasikan mekanisme locking sendiri untuk memastikan thread safety, yang bisa menjadi kompleks dan rentan terhadap kesalahan.
+
 
 #### Reflection Publisher-2
 

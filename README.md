@@ -85,5 +85,11 @@ This is the place for you to write reflections:
 
 
 #### Reflection Publisher-2
+1. Untuk menerapkan Single Responsibility Principle. Dengan memisahkan Service dan Repository, kita dapat memastikan bahwa setiap komponen memiliki tanggung jawab yang jelas dan terpisah. Repository bertanggung jawab untuk mengelola akses ke data, sedangkan Service bertanggung jawab untuk mengelola logika bisnis. Membuat kode lebih rapi dan mudah dimaintain.
+
+2. Jika hanya menggunakan Model, maka model tidak lagi bertanggung jawab hanya untuk representasi data, namun juga harus mengurus akses data dan bahkan logika bisnis. Hal ini akan membuat model menjadi sangat kompleks dan sulit untuk dikelola, karena harus menangani banyak tanggung jawab sekaligus. Interaksi antara model Program, Subscriber, dan Notification akan menjadi rumit karena setiap model harus mengetahui detail implementasi dari yang lain, sehingga meningkatkan coupling dan mengurangi modularitas.
+
+3. Postman sangat membantu dalam menguji endpoint REST API yang kita buat. Dengan Postman, kita dapat dengan mudah mengirim berbagai jenis HTTP request (GET, POST, PUT, DELETE) dan melihat respons yang diberikan oleh server. Untuk fitur diluar fitur diatas, saya belum mengeksplorasi lebih jauh.
+
 
 #### Reflection Publisher-3

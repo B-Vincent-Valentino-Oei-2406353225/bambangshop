@@ -58,18 +58,18 @@ You can install Postman via this website: https://www.postman.com/downloads/
     -   [x] Commit: `Implement delete function in Subscriber repository.`
     -   [x] Write answers of your learning module's "Reflection Publisher-1" questions in this README.
 -   **STAGE 2: Implement services and controllers**
-    -   [ ] Commit: `Create Notification service struct skeleton.`
-    -   [ ] Commit: `Implement subscribe function in Notification service.`
-    -   [ ] Commit: `Implement subscribe function in Notification controller.`
-    -   [ ] Commit: `Implement unsubscribe function in Notification service.`
-    -   [ ] Commit: `Implement unsubscribe function in Notification controller.`
-    -   [ ] Write answers of your learning module's "Reflection Publisher-2" questions in this README.
+    -   [x] Commit: `Create Notification service struct skeleton.`
+    -   [x] Commit: `Implement subscribe function in Notification service.`
+    -   [x] Commit: `Implement subscribe function in Notification controller.`
+    -   [x] Commit: `Implement unsubscribe function in Notification service.`
+    -   [x] Commit: `Implement unsubscribe function in Notification controller.`
+    -   [x] Write answers of your learning module's "Reflection Publisher-2" questions in this README.
 -   **STAGE 3: Implement notification mechanism**
-    -   [ ] Commit: `Implement update method in Subscriber model to send notification HTTP requests.`
-    -   [ ] Commit: `Implement notify function in Notification service to notify each Subscriber.`
-    -   [ ] Commit: `Implement publish function in Program service and Program controller.`
-    -   [ ] Commit: `Edit Product service methods to call notify after create/delete.`
-    -   [ ] Write answers of your learning module's "Reflection Publisher-3" questions in this README.
+    -   [x] Commit: `Implement update method in Subscriber model to send notification HTTP requests.`
+    -   [x] Commit: `Implement notify function in Notification service to notify each Subscriber.`
+    -   [x] Commit: `Implement publish function in Program service and Program controller.`
+    -   [x] Commit: `Edit Product service methods to call notify after create/delete.`
+    -   [x] Write answers of your learning module's "Reflection Publisher-3" questions in this README.
 
 ## Your Reflections
 This is the place for you to write reflections:
@@ -93,3 +93,8 @@ This is the place for you to write reflections:
 
 
 #### Reflection Publisher-3
+1. Dalam kasus ini, kita menggunakan Push model, dimana publisher secara aktif mengirimkan notifikasi ke subscriber setiap kali ada perubahan. Subscriber tidak perlu secara aktif melakukan pooling, melainkan hanya menerima notifikasi yang dikirim oleh publisher.
+
+2. Jika kita menggunakan Pull model, maka subscriber harus secara aktif melakukan pooling ke publisher untuk memeriksa apakah ada perubahan atau notifikasi baru. Keuntungan dari Pull model adalah bahwa subscriber memiliki kontrol penuh atas kapan mereka ingin menerima notifikasi, sehingga dapat mengurangi beban pada publisher jika ada banyak subscriber. Namun, kerugiannya adalah bahwa ini dapat menyebabkan latensi yang lebih tinggi dalam menerima notifikasi, karena subscriber mungkin tidak segera mengetahui perubahan yang terjadi di publisher. Selain itu, Pull model dapat menyebabkan beban tambahan pada publisher karena harus menangani banyak permintaan pooling dari subscriber, terutama jika ada banyak subscriber yang melakukan pooling secara bersamaan.
+
+3. Jika kita tidak menggunakan multi-threading dalam proses notifikasi, maka setiap kali publisher mengirimkan notifikasi ke subscriber, proses tersebut akan berjalan secara sinkron. Ini berarti bahwa publisher harus menunggu hingga semua notifikasi dikirim dan diterima oleh subscriber sebelum dapat melanjutkan dengan operasi lainnya. Akibatnya, jika ada banyak subscriber atau jika proses pengiriman notifikasi memakan waktu lama (misalnya karena jaringan lambat), maka publisher akan mengalami penundaan yang signifikan dalam menjalankan operasi lainnya, yang dapat mengurangi performa dan responsivitas aplikasi secara keseluruhan.
